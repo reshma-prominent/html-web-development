@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartTag - Login</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <main class="login-page">
+        <!-- Left side: project introduction -->
+        <section class="welcome-section" aria-labelledby="welcome-heading">
+            <p class="brand">Smart<span>Tag</span></p>
+            <p class="tagline">SMARTER ROADS. SAFER JOURNEYS.</p>
+
+            <div class="welcome-content">
+                <p class="section-label">FASTAG VEHICLE IDENTIFICATION</p>
+                <h1 id="welcome-heading">
+                    A smarter checkpoint.<br>
+                    A <span>safer road ahead.</span>
+                </h1>
+                <p class="welcome-description">
+                    A simple workspace to identify vehicles and view their
+                    checkpoint details.
+                </p>
+            </div>
+
+            <p class="welcome-footer">SmartTag &middot; Vehicle Identification</p>
+        </section>
+
+        <!-- Right side: static login design -->
+        <section class="login-section" aria-labelledby="login-heading">
+            <div class="login-card">
+                <h2 id="login-heading">FASTag officer login</h2>
+                <p class="login-description">
+                    Welcome back. Enter your details below.
+                </p>
+
+                <div class="login-fields">
+                    <label for="officer-id">Officer ID</label>
+                    <input
+                        type="text"
+                        id="officer-id"
+                        placeholder="Example: DEMO-07"
+                        autocomplete="off"
+                    >
+
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter a demo password"
+                        autocomplete="off"
+                        aria-describedby="demo-note"
+                    >
+
+                    <a class="login-button" href="vehicle-identification.html" aria-describedby="demo-note">
+                        Enter demo workspace
+                    </a>
+                </div>
+                <p class="demo-note" id="demo-note">
+                    Static HTML and CSS demonstration. No authentication is performed.
+                    Use sample details only; nothing is submitted or saved.
+                </p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

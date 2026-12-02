@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="220" viewBox="0 0 420 220" fill="none">
+  <circle cx="210" cy="110" r="78" stroke="#edf1ec" stroke-width="25"/>
+  <g transform="rotate(-90 210 110)" stroke-width="25">
+    <circle cx="210" cy="110" r="78" pathLength="1240" stroke="#087f72" stroke-dasharray="1086 154"/>
+    <circle cx="210" cy="110" r="78" pathLength="1240" stroke="#cf775e" stroke-dasharray="94 1146" stroke-dashoffset="-1086"/>
+    <circle cx="210" cy="110" r="78" pathLength="1240" stroke="#d7ad54" stroke-dasharray="60 1180" stroke-dashoffset="-1180"/>
+  </g>
+  <text x="210" y="109" fill="#203d34" font-family="Segoe UI,Arial,sans-serif" font-size="32" font-weight="700" text-anchor="middle">1,240</text>
+  <text x="210" y="133" fill="#697d72" font-family="Segoe UI,Arial,sans-serif" font-size="12" text-anchor="middle">sample checks</text>
+</svg>
