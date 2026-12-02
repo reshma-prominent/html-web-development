@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartTag - Vehicle Identification</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/vehicle-identification.css">
+    <link rel="stylesheet" href="css/workspace.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="identification-page">
+        <!-- Sidebar navigation -->
+        <aside class="identification-sidebar">
+            <p class="brand">Smart<span>Tag</span></p>
+            <p class="tagline">SMARTER ROADS. SAFER JOURNEYS.</p>
+
+            <nav class="identification-navigation" aria-label="Main navigation">
+                <a href="vehicle-identification.html" aria-current="page">
+                    Vehicle identification
+                </a>
+                <a href="insurance-verification.html">Insurance verification</a>
+                <a href="case-management.html">Case management</a>
+                <a href="fine-management.html">Fine management</a>
+                <a href="notifications.html">Notifications</a>
+                <a href="dashboard-audit.html">Dashboard &amp; audit</a>
+                <a href="index.html">Back to login</a>
+            </nav>
+
+            <p class="sidebar-description">
+                A simple HTML and CSS design.<br>
+                No JavaScript or live services.
+            </p>
+        </aside>
+
+        <main class="identification-content" id="main-content">
+            <header class="identification-heading">
+                <div>
+                    <p class="workspace-label">FASTAG WORKSPACE</p>
+                    <h1>Vehicle identification</h1>
+                    <p>Capture checkpoint details and view a sample vehicle.</p>
+                </div>
+                <span class="checkpoint-label">NH-48 checkpoint</span>
+            </header>
+
+            <p class="preview-notice">
+                <strong>Demo workspace / Officer DEMO-07.</strong>
+                Synthetic data only. No live lookup, case creation, fine issuance, or notification delivery.
+            </p>
+
+            <div class="identification-cards">
+                <!-- Left card: example input fields -->
+                <section class="identification-card" aria-labelledby="identify-heading">
+                    <h2 id="identify-heading">Identify a vehicle</h2>
+                    <p class="card-description">
+                        Example checkpoint details for a FASTag passage.
+                    </p>
+
+                    <div class="identification-fields">
+                        <label for="fastag-id">FASTag identifier</label>
+                        <input
+                            type="text"
+                            id="fastag-id"
+                            value="DEMO-TAG-102"
+                            autocomplete="off"
+                        >
+
+                        <label for="checkpoint">Checkpoint / lane</label>
+                        <input
+                            type="text"
+                            id="checkpoint"
+                            value="NH-48 / Lane 02"
+                            autocomplete="off"
+                        >
+
+                        <label for="passage-time">Passage date and time (IST)</label>
+                        <input
+                            type="datetime-local"
+                            id="passage-time"
+                            value="2026-11-29T09:41"
+                        >
+
+                        <a class="sample-button" href="#vehicle-result">
+                            View sample vehicle
+                        </a>
+                    </div>
+
+                    <p class="field-help">
+                        This link only moves to the sample details.
+                        No information is submitted or saved.
+                    </p>
+                </section>
+
+                <!-- Right card: fixed sample vehicle details -->
+                <section
+                    class="identification-card"
+                    id="vehicle-result"
+                    aria-labelledby="result-heading"
+                >
+                    <h2 id="result-heading">Sample vehicle details</h2>
+                    <p class="card-description">
+                        A display example, not a verified vehicle record.
+                    </p>
+
+                    <div class="vehicle-summary">
+                        <img class="vehicle-illustration" src="images/vehicle.svg" alt="" width="200" height="80">
+                        <span class="sample-label">SYNTHETIC SAMPLE</span>
+                        <p class="registration-number">SAMPLE-A</p>
+                        <p>Passenger car</p>
+                    </div>
+
+                    <dl class="vehicle-details">
+                        <div>
+                            <dt>Vehicle owner</dt>
+                            <dd>Demo owner A</dd>
+                        </div>
+                        <div>
+                            <dt>FASTag identifier</dt>
+                            <dd>DEMO-TAG-102</dd>
+                        </div>
+                        <div>
+                            <dt>Checkpoint / lane</dt>
+                            <dd>NH-48 / Lane 02</dd>
+                        </div>
+                        <div>
+                            <dt>Passage date</dt>
+                            <dd>29 Nov 2026</dd>
+                        </div>
+                        <div>
+                            <dt>Passage time</dt>
+                            <dd>09:41 IST</dd>
+                        </div>
+                    </dl>
+                    <a class="sample-button card-action" href="insurance-verification.html">
+                        Check sample insurance
+                    </a>
+                </section>
+            </div>
+
+            <footer class="identification-footer">
+                SmartTag &middot; Vehicle Identification &middot; HTML and CSS only
+            </footer>
+        </main>
+    </div>
+</body>
+</html>
