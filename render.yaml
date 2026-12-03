@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: smarttag
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev --ignore-scripts
+    startCommand: npm run seed && npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB
+        value: smarttag
+      - key: PUBLIC_APP_URL
+        sync: false
+      - key: SEED_OFFICER_ID
+        value: DEMO-07
+      - key: SEED_OFFICER_PASSWORD
+        sync: false

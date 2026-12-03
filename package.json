@@ -1,0 +1,26 @@
+{
+  "name": "smarttag",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "configure": "node server/configure.js",
+    "seed": "node server/seed.js",
+    "start": "node server/index.js",
+    "set-url": "node server/portable.js set-url",
+    "configure-hosting": "node server/portable.js set-hosting",
+    "build:frontend": "node server/build-frontend.js",
+    "export": "node server/portable.js export",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.0",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "helmet": "^8.1.0",
+    "mongodb": "^6.20.0"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "info": {
+    "_postman_id": "b7ff5f23-804b-47d1-92d4-8e8d8a3c4422",
+    "name": "SmartTag - Synthetic MongoDB Workspace",
+    "description": "Set baseUrl to the Vercel frontend URL (or http://127.0.0.1:3000 locally). Set officerPassword privately in Postman; do not export it. Sign in first and retain cookies. Business APIs are read-only and use synthetic records.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:3000" },
+    { "key": "officerId", "value": "DEMO-07" },
+    { "key": "officerPassword", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Officer sign-in",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-SmartTag-Request", "value": "1" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"officerId\": \"{{officerId}}\",\n  \"password\": \"{{officerPassword}}\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/api/auth/login"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Officer authenticated without exposing a password hash', function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json().officer).not.to.have.property('passwordHash');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    { "name": "2. Signed-in officer", "request": { "method": "GET", "url": "{{baseUrl}}/api/auth/me" } },
+    { "name": "3. Identify SAMPLE-A", "request": { "method": "GET", "url": "{{baseUrl}}/api/vehicles?fastagId=DEMO-TAG-102" } },
+    { "name": "4. Expired insurance", "request": { "method": "GET", "url": "{{baseUrl}}/api/insurance?fastagId=DEMO-TAG-102" } },
+    { "name": "5. No matching policy - no fine", "request": { "method": "GET", "url": "{{baseUrl}}/api/insurance?fastagId=DEMO-TAG-103" } },
+    { "name": "6. Valid at passage", "request": { "method": "GET", "url": "{{baseUrl}}/api/insurance?fastagId=DEMO-TAG-104" } },
+    { "name": "7. Unable to verify - no fine", "request": { "method": "GET", "url": "{{baseUrl}}/api/insurance?fastagId=DEMO-TAG-106" } },
+    { "name": "8. Cases", "request": { "method": "GET", "url": "{{baseUrl}}/api/cases" } },
+    { "name": "9. Approved demo fines", "request": { "method": "GET", "url": "{{baseUrl}}/api/fines" } },
+    { "name": "10. Mock delivery records", "request": { "method": "GET", "url": "{{baseUrl}}/api/notifications" } },
+    { "name": "11. Dashboard and labelled presentation metrics", "request": { "method": "GET", "url": "{{baseUrl}}/api/dashboard" } },
+    { "name": "12. Audit history", "request": { "method": "GET", "url": "{{baseUrl}}/api/audit" } },
+    {
+      "name": "13. Officer sign-out",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-SmartTag-Request", "value": "1" }
+        ],
+        "body": { "mode": "raw", "raw": "{}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/auth/logout"
+      }
+    },
+    {
+      "name": "14. Confirm access is rejected after sign-out",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/cases" },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": ["pm.test('Signed-out user is rejected', function () { pm.response.to.have.status(401); });"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,477 @@
+:root {
+    color-scheme: light;
+}
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 16px;
+    z-index: 10;
+    padding: 12px 18px;
+    border-radius: 6px;
+    color: #ffffff;
+    background: #103e36;
+}
+
+.skip-link:focus {
+    top: 16px;
+}
+
+.identification-navigation {
+    margin-top: 32px;
+}
+
+.identification-navigation a {
+    margin-bottom: 6px;
+}
+
+.identification-card {
+    min-width: 0;
+}
+
+.identification-card h3 {
+    margin: 0 0 12px;
+    font-size: 15px;
+}
+
+.identification-page a:focus-visible,
+.identification-page summary:focus-visible {
+    outline: 3px solid #6abfb2;
+    outline-offset: 3px;
+}
+
+.preview-notice {
+    margin-top: 0;
+}
+
+.vehicle-illustration {
+    display: block;
+    max-width: 100%;
+    margin: 0 auto 14px;
+}
+
+.card-action {
+    margin-top: 24px;
+}
+
+.section-stack {
+    display: grid;
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.status-row,
+.section-heading,
+.page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.section-heading {
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    margin-bottom: 0;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 10px;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.status-success {
+    color: #216345;
+    background: #eaf5e9;
+    border-color: #cee3c9;
+}
+
+.status-danger {
+    color: #a23832;
+    background: #fceeea;
+    border-color: #efd0c8;
+}
+
+.status-warning {
+    color: #805512;
+    background: #fff5df;
+    border-color: #edddb6;
+}
+
+.status-neutral {
+    color: #526576;
+    background: #edf2f6;
+    border-color: #d7e1e9;
+}
+
+.record-number {
+    margin: 12px 0;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.result-panel {
+    padding: 22px;
+    border: 1px solid #efd0c8;
+    border-radius: 8px;
+    background: #fff8f5;
+}
+
+.result-panel p:last-child {
+    margin-bottom: 0;
+}
+
+.body-copy,
+.check-list,
+.numbered-list {
+    color: #536b5f;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.check-list,
+.numbered-list {
+    margin: 16px 0;
+    padding-left: 22px;
+}
+
+.check-list li,
+.numbered-list li {
+    margin: 9px 0;
+}
+
+.subtle-label {
+    color: #697d72;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    line-height: 1.8;
+    text-transform: uppercase;
+}
+
+.text-link {
+    color: #087365;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.7;
+    text-underline-offset: 3px;
+}
+
+.page-actions {
+    margin-top: 28px;
+}
+
+.page-actions .sample-button {
+    min-width: 200px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    line-height: 1.7;
+    text-align: left;
+}
+
+caption {
+    margin-bottom: 16px;
+    color: #697d72;
+    font-size: 12px;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #edf1ec;
+    vertical-align: top;
+}
+
+th {
+    color: #536b5f;
+    background: #f5f8f3;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+}
+
+td:first-child,
+th:first-child {
+    padding-left: 10px;
+}
+
+td .text-link {
+    font-size: 12px;
+}
+
+.selected-row {
+    background: #f5f9f0;
+}
+
+.disclosure {
+    padding: 18px 0;
+    border-bottom: 1px solid #e1e7e1;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.disclosure:last-child {
+    border-bottom: 0;
+}
+
+.disclosure summary {
+    color: #203d34;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.disclosure summary .status {
+    margin: 4px 0 4px 8px;
+}
+
+.disclosure[open] summary {
+    margin-bottom: 16px;
+}
+
+.disclosure p {
+    color: #536b5f;
+}
+
+.disclosure .vehicle-details {
+    margin-top: 0;
+}
+
+.message-preview {
+    margin-top: 20px;
+    padding: 22px;
+    border: 1px solid #dce5de;
+    border-left: 4px solid #087f72;
+    border-radius: 8px;
+    background: #f5f8f3;
+}
+
+.message-preview p {
+    color: #536b5f;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.metric-card {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    border: 1px solid #e1e7e1;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.metric-card p {
+    margin: 0;
+    color: #536b5f;
+    font-size: 13px;
+}
+
+.metric-value {
+    margin: 12px 0;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.metric-card .text-link {
+    margin-top: auto;
+    font-size: 12px;
+}
+
+.chart-image {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    margin: 12px auto;
+}
+
+.chart-legend {
+    margin-top: 20px;
+}
+
+.chart-legend div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid #edf1ec;
+    font-size: 13px;
+}
+
+.chart-legend dt {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.chart-legend dd {
+    margin: 0;
+    font-weight: 600;
+}
+
+.legend-dot {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+.legend-valid {
+    background: #087f72;
+}
+
+.legend-expired {
+    background: #cf775e;
+}
+
+.legend-retry {
+    background: #d7ad54;
+}
+
+.timeline {
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.timeline li {
+    position: relative;
+    padding: 0 0 24px 24px;
+    border-left: 1px solid #d5dfd8;
+}
+
+.timeline li::before {
+    position: absolute;
+    top: 4px;
+    left: -5px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #087f72;
+    content: "";
+}
+
+.timeline li:last-child {
+    padding-bottom: 0;
+    border-color: transparent;
+}
+
+.timeline time {
+    color: #087365;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.timeline h3 {
+    margin: 6px 0;
+    font-size: 13px;
+}
+
+.timeline p {
+    margin: 0;
+    color: #697d72;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.inline-icon {
+    width: 44px;
+    height: 44px;
+}
+
+:target {
+    scroll-margin-top: 24px;
+}
+
+@media (max-width: 1100px) {
+    .metrics-grid {
+        gap: 14px;
+    }
+
+    .metric-card {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .metric-value {
+        font-size: 30px;
+    }
+
+    .vehicle-details div {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .vehicle-details dd {
+        text-align: left;
+    }
+
+    .page-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .result-panel,
+    .message-preview {
+        padding: 18px;
+    }
+
+    th,
+    td {
+        padding: 12px 8px;
+    }
+}
+
+@media print {
+    .identification-sidebar,
+    .skip-link,
+    .page-actions {
+        display: none;
+    }
+
+    .identification-content {
+        padding: 0;
+    }
+
+    .identification-page {
+        display: block;
+        background: #ffffff;
+    }
+
+    .identification-card,
+    .metric-card {
+        break-inside: avoid;
+    }
+}

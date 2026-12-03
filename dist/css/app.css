@@ -1,0 +1,26 @@
+.app-feedback {
+    color: #805512;
+    line-height: 1.7;
+}
+
+.app-feedback:empty {
+    display: none;
+}
+
+button.sample-button {
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.portable-message {
+    max-width: 760px;
+    margin: 60px auto;
+    padding: 28px;
+    line-height: 1.8;
+}

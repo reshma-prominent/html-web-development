@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartTag - Login</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/app.css">
+    <script src="app-config.js" defer></script>
+    <script src="js/bootstrap.js" defer></script>
+    <script src="js/login.js" defer></script>
+</head>
+<body>
+    <main class="login-page">
+        <!-- Left side: project introduction -->
+        <section class="welcome-section" aria-labelledby="welcome-heading">
+            <p class="brand">Smart<span>Tag</span></p>
+            <p class="tagline">SMARTER ROADS. SAFER JOURNEYS.</p>
+
+            <div class="welcome-content">
+                <p class="section-label">FASTAG VEHICLE IDENTIFICATION</p>
+                <h1 id="welcome-heading">
+                    A smarter checkpoint.<br>
+                    A <span>safer road ahead.</span>
+                </h1>
+                <p class="welcome-description">
+                    A simple workspace to identify vehicles and view their
+                    checkpoint details.
+                </p>
+            </div>
+
+            <p class="welcome-footer">SmartTag &middot; Vehicle Identification</p>
+        </section>
+
+        <section class="login-section" aria-labelledby="login-heading">
+            <div class="login-card">
+                <h2 id="login-heading">FASTag officer login</h2>
+                <p class="login-description">
+                    Welcome back. Enter your details below.
+                </p>
+
+                <form class="login-fields" id="login-form">
+                    <label for="officer-id">Officer ID</label>
+                    <input
+                        type="text"
+                        id="officer-id"
+                        name="officerId"
+                        placeholder="Example: DEMO-07"
+                        autocomplete="username"
+                        maxlength="32"
+                        required
+                    >
+
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your officer password"
+                        autocomplete="current-password"
+                        maxlength="128"
+                        required
+                        aria-describedby="demo-note"
+                    >
+
+                    <button class="login-button" type="submit" aria-describedby="demo-note">Sign in</button>
+                    <p id="login-message" class="app-feedback" role="status" aria-live="polite"></p>
+                </form>
+                <p class="demo-note" id="demo-note">
+                    Sign in using your assigned officer credentials. Officer passwords are
+                    verified against hashes in MongoDB. Workspace records are synthetic;
+                    no real fines, payments, insurance checks or messages are performed.
+                </p>
+                <noscript>Enable JavaScript to sign in to SmartTag.</noscript>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
