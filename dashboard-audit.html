@@ -7,6 +7,11 @@
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/vehicle-identification.css">
     <link rel="stylesheet" href="css/workspace.css">
+    <link rel="stylesheet" href="css/app.css">
+    <script src="app-config.js" defer></script>
+    <script src="js/bootstrap.js" defer></script>
+    <script src="js/common.js" defer></script>
+    <script src="js/dashboard-audit.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -21,11 +26,10 @@
                 <a href="fine-management.html">Fine management</a>
                 <a href="notifications.html">Notifications</a>
                 <a href="dashboard-audit.html" aria-current="page">Dashboard &amp; audit</a>
-                <a href="index.html">Back to login</a>
+                <a href="index.html" id="sign-out-link">Sign out</a>
             </nav>
             <p class="sidebar-description">
-                A simple HTML and CSS design.<br>
-                No JavaScript or live services.
+                Connected to MongoDB Atlas through the SmartTag backend.
             </p>
         </aside>
 
@@ -36,97 +40,71 @@
                     <h1>Dashboard &amp; audit</h1>
                     <p>Monitor compliance and trace each important decision.</p>
                 </div>
-                <span class="checkpoint-label">29 Nov 2026 / IST</span>
+                <span class="checkpoint-label">Stored demo records / IST</span>
             </header>
-            <p class="preview-notice">
-                <strong>Demo workspace / Officer DEMO-07.</strong>
-                Synthetic checkpoint metrics, not live statistics.
-                This later-stage snapshot includes the approved sample fine DEMO-E102.
-            </p>
+            <p class="preview-notice" id="workspace-notice">Checking your sign-in...</p>
+            <p id="page-message" class="app-feedback" role="status" aria-live="polite"></p>
+            <noscript>Enable JavaScript to load records.</noscript>
 
-            <section class="metrics-grid" aria-label="Sample daily summary">
-                <div class="metric-card">
-                    <p>Checks today</p>
-                    <strong class="metric-value">1,240</strong>
-                    <a class="text-link" href="#insurance-results">View insurance results</a>
-                </div>
-                <div class="metric-card">
-                    <p>Pending review</p>
-                    <strong class="metric-value">48</strong>
-                    <a class="text-link" href="case-management.html">View sample case queue</a>
-                </div>
-                <div class="metric-card">
-                    <p>Approved fines</p>
-                    <strong class="metric-value">12</strong>
-                    <a class="text-link" href="fine-management.html">View approved fine example</a>
-                </div>
-            </section>
-
-            <div class="identification-cards">
-                <section class="identification-card" id="insurance-results" aria-labelledby="results-heading">
-                    <h2 id="results-heading">Insurance results</h2>
-                    <p class="card-description">Illustrative breakdown of 1,240 sample checks at NH-48.</p>
-                    <img class="chart-image" src="images/insurance-results.svg" alt="Doughnut chart of sample insurance checks; counts are listed below." width="420" height="220">
-                    <dl class="chart-legend">
-                        <div><dt><span class="legend-dot legend-valid"></span>Valid</dt><dd>1,086</dd></div>
-                        <div><dt><span class="legend-dot legend-expired"></span>Expired</dt><dd>94</dd></div>
-                        <div><dt><span class="legend-dot legend-retry"></span>Verify / retry</dt><dd>60</dd></div>
-                    </dl>
-                    <p class="field-help">Verify / retry groups No Matching Record and Unable to Verify. Neither outcome proves a violation. Breakdown values are illustrative additions to the presentation's total.</p>
-                    <a class="text-link" href="insurance-verification.html#outcomes-heading">Understand verification outcomes</a>
+            <div id="dashboard-details" hidden>
+                <section class="metrics-grid" aria-label="Stored operational totals">
+                    <div class="metric-card">
+                        <p>Stored demo checks</p>
+                        <strong class="metric-value" id="total-checks"></strong>
+                        <a class="text-link" href="#insurance-results">View insurance results</a>
+                    </div>
+                    <div class="metric-card">
+                        <p>Pending review</p>
+                        <strong class="metric-value" id="total-pending"></strong>
+                        <a class="text-link" href="case-management.html">View stored case queue</a>
+                    </div>
+                    <div class="metric-card">
+                        <p>Stored approved demo fines</p>
+                        <strong class="metric-value" id="total-fines"></strong>
+                        <a class="text-link" href="fine-management.html">View stored fines</a>
+                    </div>
                 </section>
 
-                <section class="identification-card" aria-labelledby="activity-heading">
-                    <h2 id="activity-heading">Audit activity</h2>
-                    <p class="card-description">DEMO-001 / SAMPLE-A / 29 Nov 2026, IST</p>
-                    <ol class="timeline">
-                        <li>
-                            <time datetime="2026-11-29T09:41:00+05:30">09:41 IST</time>
-                            <h3>FASTag matched</h3>
-                            <p>DEMO-TAG-102 resolved to SAMPLE-A at NH-48 / Lane 02.</p>
-                        </li>
-                        <li>
-                            <time datetime="2026-11-29T09:42:00+05:30">09:42 IST</time>
-                            <h3>Insurance marked expired</h3>
-                            <p>Mock coverage ended 28 Nov 2026. Case DEMO-001 entered review.</p>
-                        </li>
-                        <li>
-                            <time datetime="2026-11-29T09:45:00+05:30">09:45 IST</time>
-                            <h3>Officer approved case</h3>
-                            <p>DEMO-07 confirmed the sample evidence and approved enforcement.</p>
-                        </li>
-                        <li>
-                            <time datetime="2026-11-29T09:46:00+05:30">09:46 IST</time>
-                            <h3>Fine issued / DEMO-E102</h3>
-                            <p>Mock enforcement reference recorded after officer approval.</p>
-                        </li>
-                        <li>
-                            <time datetime="2026-11-29T09:47:00+05:30">09:47 IST</time>
-                            <h3>Fine notice delivery recorded</h3>
-                            <p>Owner fine notice delivered; officer fine notice retry queued.</p>
-                        </li>
-                    </ol>
-                </section>
+                <div class="identification-cards">
+                    <section class="identification-card" id="insurance-results" aria-labelledby="results-heading">
+                        <h2 id="results-heading">Insurance results</h2>
+                        <p class="card-description">Counts calculated from stored insurance checks.</p>
+                        <dl class="chart-legend">
+                            <div><dt>Valid</dt><dd id="result-valid"></dd></div>
+                            <div><dt>Expired</dt><dd id="result-expired"></dd></div>
+                            <div><dt>No Matching Record</dt><dd id="result-missing"></dd></div>
+                            <div><dt>Unable to Verify</dt><dd id="result-unavailable"></dd></div>
+                        </dl>
+                        <p class="field-help">No Matching Record and Unable to Verify do not prove a violation.</p>
+                        <a class="text-link" href="insurance-verification.html#outcomes-heading">Understand verification outcomes</a>
+                    </section>
+
+                    <section class="identification-card" id="presentation-snapshot" aria-labelledby="snapshot-heading" hidden>
+                        <h2 id="snapshot-heading">Original presentation snapshot</h2>
+                        <p class="card-description" id="snapshot-label"></p>
+                        <dl class="vehicle-details">
+                            <div><dt>Date</dt><dd id="snapshot-date"></dd></div>
+                            <div><dt>Checks</dt><dd id="snapshot-checks"></dd></div>
+                            <div><dt>Pending review</dt><dd id="snapshot-pending"></dd></div>
+                            <div><dt>Approved fines</dt><dd id="snapshot-fines"></dd></div>
+                        </dl>
+                        <p class="field-help">Illustrative presentation figures, not operational database totals.</p>
+                    </section>
+                </div>
             </div>
 
             <div class="section-stack">
                 <section class="identification-card" aria-labelledby="audit-heading">
                     <h2 id="audit-heading">Decision and delivery history</h2>
+                    <p class="body-copy" id="audit-loading">Audit history has not loaded yet.</p>
                     <div class="table-wrap">
                         <table>
-                            <caption>Read-only synthetic audit records / 29 Nov 2026, IST</caption>
+                            <caption>Synthetic workflow history plus actual demo-officer sign-in and sign-out events.</caption>
                             <thead><tr><th scope="col">Time</th><th scope="col">Reference</th><th scope="col">Actor</th><th scope="col">Recorded event</th><th scope="col">Outcome</th></tr></thead>
-                            <tbody>
-                                <tr><td>09:42</td><td>DEMO-001</td><td>Mock insurance service</td><td>Coverage check at passage</td><td><span class="status status-danger">Expired</span></td></tr>
-                                <tr><td>09:43</td><td>DEMO-001</td><td>Demo notification log</td><td>Owner and officer expiry alerts</td><td><span class="status status-success">Delivered</span></td></tr>
-                                <tr><td>09:45</td><td>DEMO-001</td><td>Officer DEMO-07</td><td>Evidence confirmed; fine approved</td><td><span class="status status-success">Approved</span></td></tr>
-                                <tr><td>09:46</td><td><a class="text-link" href="fine-management.html#fine-record">DEMO-E102</a></td><td>Mock enforcement service</td><td>Enforcement reference recorded</td><td><span class="status status-success">Demo: issued</span></td></tr>
-                                <tr><td>09:47</td><td>DEMO-E102</td><td>Demo notification log</td><td>Owner fine notice</td><td><span class="status status-success">Delivered</span></td></tr>
-                                <tr><td>09:47</td><td><a class="text-link" href="notifications.html#retry-details">DEMO-E102</a></td><td>Demo notification log</td><td>Officer fine notice / timeout</td><td><span class="status status-warning">Retry queued</span></td></tr>
-                            </tbody>
+                            <tbody id="audit-table-body"></tbody>
                         </table>
                     </div>
-                    <p class="field-help">This static page does not store an audit log. A live implementation must retain decisions, actors, evidence references, delivery attempts, and timestamps.</p>
+                    <p class="field-help">Read-only MongoDB audit records. This page does not change decisions or retry delivery.</p>
                 </section>
             </div>
 
@@ -134,7 +112,7 @@
                 <a class="text-link" href="notifications.html">Back to notifications</a>
                 <a class="sample-button" href="vehicle-identification.html">Return to identification</a>
             </div>
-            <footer class="identification-footer">SmartTag &middot; Dashboard &amp; Audit &middot; HTML and CSS only</footer>
+            <footer class="identification-footer">SmartTag &middot; Dashboard &amp; Audit &middot; Synthetic MongoDB demo</footer>
         </main>
     </div>
 </body>

@@ -1,3 +1,7 @@
+[hidden] {
+    display: none !important;
+}
+
 .app-feedback {
     color: #805512;
     line-height: 1.7;
@@ -8,6 +12,7 @@
 }
 
 button.sample-button {
+    width: 100%;
     border: 0;
     font: inherit;
     cursor: pointer;
@@ -23,4 +28,21 @@ button:disabled {
     margin: 60px auto;
     padding: 28px;
     line-height: 1.8;
+}
+
+.identification-fields select {
+    width: 100%;
+    margin-bottom: 24px;
+    padding: 13px;
+    border: 1px solid #d5dfd8;
+    border-radius: 7px;
+    color: #203d34;
+    background-color: #ffffff;
+    font: inherit;
+}
+
+.identification-page button:focus-visible,
+.identification-page select:focus-visible {
+    outline: 3px solid #6abfb2;
+    outline-offset: 3px;
 }

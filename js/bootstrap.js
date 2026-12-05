@@ -1,4 +1,4 @@
-(() => {
+function openHostedApp() {
     if (location.protocol !== 'file:') return;
     window.SMARTTAG_FILE_MODE = true;
     try {
@@ -17,4 +17,6 @@
         main.append(title, message, note);
         document.body.replaceChildren(main);
     }
-})();
+}
+
+openHostedApp();

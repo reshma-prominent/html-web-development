@@ -51,6 +51,138 @@ Seeding is repeatable: it inserts missing records and does not reset existing
 officer passwords or overwrite edited business records. Changing the seed
 password after first seeding does not change an existing officer password.
 
+## Learning the plain JavaScript
+
+The browser code uses **plain JavaScript**: no React, Angular, jQuery, TypeScript,
+or frontend bundler. Forms, cards, labels, and table headings are in the HTML.
+JavaScript reads input values, calls the backend, fills the empty elements, and
+adds table rows for database records.
+
+Start with `index.html` and `js/login.js`, then read
+`vehicle-identification.html` and `js/vehicle-identification.js`.
+
+### 1. How HTML loads a JavaScript file
+
+For example, `vehicle-identification.html` includes:
+
+```html
+<script src="app-config.js" defer></script>
+<script src="js/bootstrap.js" defer></script>
+<script src="js/common.js" defer></script>
+<script src="js/vehicle-identification.js" defer></script>
+```
+
+`src` gives the file location, relative to the HTML file. `defer` lets the browser
+finish reading the HTML before running these scripts, in the order shown.
+`common.js` must come before the page script because the page calls its functions.
+These are ordinary script files, not JavaScript modules; their named functions
+can be called by the scripts loaded after them.
+
+### 2. How a form calls a function
+
+The vehicle form has `id="vehicle-form"`. In `startVehiclePage()`, JavaScript
+connects that form to the `findVehicle` function:
+
+```javascript
+document.getElementById('vehicle-form').addEventListener('submit', findVehicle);
+```
+
+`getElementById` finds the HTML element with that ID. `addEventListener` tells the
+browser which function to run when the user submits the form, either by clicking
+**Find vehicle** or pressing Enter. There is deliberately no inline `onclick`
+code: events are connected in the external JavaScript files.
+
+```javascript
+async function findVehicle(event) {
+    // See the actual file for the complete function.
+}
+```
+
+`function` defines reusable instructions. Passing `findVehicle` without `()`
+registers it for a later event; writing `findVehicle()` calls it immediately.
+The page calls it once on startup to load the selected/default demo vehicle.
+`event.preventDefault()` stops the form from navigating away or putting input
+values in the URL.
+
+### 3. Reading input and showing a result
+
+```javascript
+const fastagId = document.getElementById('fastag-id').value.trim().toUpperCase();
+```
+
+`.value` reads an input. `.trim()` removes spaces from either end.
+`.toUpperCase()` changes letters to capitals. `const` holds a value that the
+function does not reassign; `let` is used when a value needs to change.
+
+The actual search then calls:
+
+```javascript
+const data = await requestApi('/api/vehicles?fastagId=' + encodeURIComponent(fastagId));
+showVehicleDetails(data.vehicle, data.passage);
+```
+
+`encodeURIComponent` makes the input safe to include in a URL. `requestApi`,
+defined in `js/common.js`, uses the browser's built-in `fetch` to call Express.
+`async` and `await` let a function wait for the response without freezing the
+page. `try` contains the operation; `catch` displays an error; `finally`
+re-enables the button whether the request succeeded or failed.
+
+Inside `showVehicleDetails`, this call fills an HTML placeholder:
+
+```javascript
+setText('vehicle-owner', vehicle.ownerName);
+```
+
+`setText` finds `<dd id="vehicle-owner"></dd>` and assigns its `textContent`.
+Database values are displayed as text, not inserted as executable HTML.
+`hidden = true` hides old results while a request is running or after it fails.
+
+### 4. Login and database flow
+
+```text
+index.html login form
+  -> submit event calls signInOfficer(event) in js/login.js
+  -> reads Officer ID and password
+  -> requestApi('/api/auth/login', 'POST', credentials)
+  -> Express route in server/app.js
+  -> verifies the officer's password hash in MongoDB
+  -> creates a session and sends an HttpOnly cookie
+  -> JavaScript opens vehicle-identification.html
+```
+
+The password is not hardcoded in JavaScript or saved in browser storage.
+Subsequent API requests include the session cookie automatically. Each workspace
+page calls `loadOfficer()` first. If the session has expired, the browser returns
+to login. **Sign out** calls `signOutOfficer`, which revokes the server session.
+
+### 5. Which file to read for each page
+
+| HTML page | Plain JavaScript file | Main functions |
+|---|---|---|
+| `index.html` | `js/login.js` | `setupLoginPage`, `signInOfficer` |
+| `vehicle-identification.html` | `js/vehicle-identification.js` | `startVehiclePage`, `findVehicle`, `showVehicleDetails` |
+| `insurance-verification.html` | `js/insurance-verification.js` | `loadInsurance`, `showInsuranceDetails`, `getInsuranceAdvice` |
+| `case-management.html` | `js/case-management.js` | `loadCases`, `showCases`, `showSelectedCase` |
+| `fine-management.html` | `js/fine-management.js` | `loadFines`, `showFines`, `showSelectedFine` |
+| `notifications.html` | `js/notifications.js` | `loadNotifications`, `showNotifications` |
+| `dashboard-audit.html` | `js/dashboard-audit.js` | `loadDashboard`, `showDashboard`, `loadAuditHistory`, `showAuditHistory` |
+
+`common.js` contains shared API, message, date, table-row, and sign-out functions.
+For lists, a `for` loop visits each record; `document.createElement` makes a row,
+cell, or dropdown option; `appendChild` places it in the existing HTML.
+The case/fine dropdown's `change` event displays the selected record, without
+writing a decision or issuing a fine.
+
+`bootstrap.js` handles opening a copied HTML file, and `app-config.js` contains
+only the public hosted URL. The `server` folder is still required: it is
+server-side JavaScript running in Node.js, not code to load with an HTML script
+tag. Browser JavaScript must never connect directly to MongoDB.
+
+To try a change locally, follow **Local development** above, keep the server
+running, edit the source HTML/JS, and refresh `http://127.0.0.1:3000`.
+Edit source files, not generated `dist` files. Run `npm run build:frontend` to
+regenerate the frontend deployment output after editing.
+
 ## Database records
 
 | Collection | Purpose |

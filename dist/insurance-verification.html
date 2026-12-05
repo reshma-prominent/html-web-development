@@ -10,9 +10,10 @@
     <link rel="stylesheet" href="css/app.css">
     <script src="app-config.js" defer></script>
     <script src="js/bootstrap.js" defer></script>
-    <script src="js/app.js" defer></script>
+    <script src="js/common.js" defer></script>
+    <script src="js/insurance-verification.js" defer></script>
 </head>
-<body data-page="insurance">
+<body>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="identification-page">
         <aside class="identification-sidebar">
@@ -25,11 +26,10 @@
                 <a href="fine-management.html">Fine management</a>
                 <a href="notifications.html">Notifications</a>
                 <a href="dashboard-audit.html">Dashboard &amp; audit</a>
-                <a href="index.html">Back to login</a>
+                <a href="index.html" id="sign-out-link">Sign out</a>
             </nav>
             <p class="sidebar-description">
-                A simple HTML and CSS design.<br>
-                No JavaScript or live services.
+                Connected to MongoDB Atlas through the SmartTag backend.
             </p>
         </aside>
 
@@ -42,57 +42,44 @@
                 </div>
                 <span class="checkpoint-label">NH-48 checkpoint</span>
             </header>
-            <p class="preview-notice">
-                <strong>Demo workspace / Officer DEMO-07.</strong>
-                Synthetic data only. No live lookup, case creation, fine issuance, or notification delivery.
-            </p>
+            <p class="preview-notice" id="workspace-notice">Checking your sign-in...</p>
+            <p id="page-message" class="app-feedback" role="status" aria-live="polite"></p>
+            <noscript>Enable JavaScript to load records.</noscript>
 
-            <div class="identification-cards">
+            <div class="identification-cards" id="insurance-details" hidden>
                 <section class="identification-card" aria-labelledby="verify-heading">
                     <div class="section-heading">
                         <h2 id="verify-heading">Verify a vehicle</h2>
                         <img class="inline-icon" src="images/insurance.svg" alt="" width="48" height="48">
                     </div>
-                    <p class="card-description">The matched vehicle and checkpoint details from identification.</p>
+                    <p class="card-description">The stored vehicle and checkpoint details from identification.</p>
                     <div class="vehicle-summary">
                         <span class="sample-label">SYNTHETIC SAMPLE</span>
-                        <p class="registration-number">SAMPLE-A</p>
-                        <p>Passenger car / Demo owner A</p>
+                        <p class="registration-number" id="insurance-registration"></p>
+                        <p id="insurance-vehicle-type"></p>
                     </div>
                     <dl class="vehicle-details">
-                        <div><dt>FASTag identifier</dt><dd>DEMO-TAG-102</dd></div>
-                        <div><dt>Checkpoint / lane</dt><dd>NH-48 / Lane 02</dd></div>
-                        <div><dt>Passage date</dt><dd>29 Nov 2026</dd></div>
-                        <div><dt>Passage time</dt><dd>09:41 IST</dd></div>
-                        <div><dt>Record source</dt><dd>Mock insurance service</dd></div>
+                        <div><dt>Vehicle owner</dt><dd id="insurance-owner"></dd></div>
+                        <div><dt>FASTag identifier</dt><dd id="insurance-fastag"></dd></div>
+                        <div><dt>Checkpoint / lane</dt><dd id="insurance-checkpoint"></dd></div>
+                        <div><dt>Recorded passage</dt><dd id="insurance-passage"></dd></div>
                     </dl>
-                    <a class="sample-button card-action" href="#insurance-result">View sample insurance result</a>
-                    <p class="field-help">This link moves to a fixed example. No insurance service is contacted.</p>
+                    <a class="text-link card-action" href="vehicle-identification.html">Choose another vehicle</a>
                 </section>
 
                 <section class="identification-card" id="insurance-result" aria-labelledby="result-heading">
                     <h2 id="result-heading">Insurance result</h2>
-                    <p class="card-description">Confirmed expiry in this synthetic example.</p>
-                    <div class="result-panel">
-                        <div class="status-row">
-                            <span class="subtle-label">SAMPLE-A</span>
-                            <span class="status status-danger">Expired</span>
-                        </div>
-                        <p class="record-number">Coverage ended</p>
-                        <p class="body-copy">28 Nov 2026, before the recorded checkpoint passage.</p>
-                    </div>
+                    <p class="card-description">Coverage at the recorded passage time.</p>
+                    <span class="status status-neutral" id="insurance-outcome"></span>
                     <dl class="vehicle-details">
-                        <div><dt>Coverage ended</dt><dd>28 Nov 2026</dd></div>
-                        <div><dt>Detected at passage</dt><dd>29 Nov 2026 / 09:41 IST</dd></div>
-                        <div><dt>Source</dt><dd>Mock insurance service</dd></div>
+                        <div><dt>Source</dt><dd id="insurance-source"></dd></div>
+                        <div><dt>Coverage starts</dt><dd id="coverage-start"></dd></div>
+                        <div><dt>Coverage ends (exclusive)</dt><dd id="coverage-end"></dd></div>
+                        <div><dt>Checked at</dt><dd id="insurance-checked-at"></dd></div>
                     </dl>
                     <h3 class="card-action">Recommended next step</h3>
-                    <ol class="numbered-list">
-                        <li>Create a case for authorized officer review.</li>
-                        <li>Alert the owner and responsible authorized officers.</li>
-                        <li>Verify the evidence before any fine is approved.</li>
-                    </ol>
-                    <a class="sample-button" href="case-management.html">View sample review case</a>
+                    <p class="body-copy" id="insurance-advice"></p>
+                    <a class="sample-button" href="case-management.html">View stored review cases</a>
                     <p class="field-help">Navigation only; no case is created. No fine before authorized approval.</p>
                 </section>
             </div>
@@ -100,7 +87,7 @@
             <section class="identification-card section-stack" aria-labelledby="outcomes-heading">
                 <div>
                     <h2 id="outcomes-heading">Understand every verification outcome</h2>
-                    <p class="body-copy">Open an outcome to see the appropriate next step. These are separate examples, not changes to SAMPLE-A.</p>
+                    <p class="body-copy">Open an outcome to see the appropriate next step. These explanations do not change database records.</p>
                     <details class="disclosure">
                         <summary>Valid <span class="status status-success">Covered at passage</span></summary>
                         <p>Coverage includes the passage timestamp. Record the successful check; do not create an expired-insurance violation or fine.</p>
@@ -124,7 +111,7 @@
                 <a class="text-link" href="vehicle-identification.html">Back to vehicle identification</a>
                 <a class="text-link" href="case-management.html">Next: Case management</a>
             </div>
-            <footer class="identification-footer">SmartTag &middot; Insurance Verification &middot; HTML and CSS only</footer>
+            <footer class="identification-footer">SmartTag &middot; Insurance Verification &middot; Synthetic MongoDB demo</footer>
         </main>
     </div>
 </body>

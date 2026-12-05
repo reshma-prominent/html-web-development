@@ -7,6 +7,11 @@
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/vehicle-identification.css">
     <link rel="stylesheet" href="css/workspace.css">
+    <link rel="stylesheet" href="css/app.css">
+    <script src="app-config.js" defer></script>
+    <script src="js/bootstrap.js" defer></script>
+    <script src="js/common.js" defer></script>
+    <script src="js/notifications.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -21,11 +26,10 @@
                 <a href="fine-management.html">Fine management</a>
                 <a href="notifications.html" aria-current="page">Notifications</a>
                 <a href="dashboard-audit.html">Dashboard &amp; audit</a>
-                <a href="index.html">Back to login</a>
+                <a href="index.html" id="sign-out-link">Sign out</a>
             </nav>
             <p class="sidebar-description">
-                A simple HTML and CSS design.<br>
-                No JavaScript or live services.
+                Connected to MongoDB Atlas through the SmartTag backend.
             </p>
         </aside>
 
@@ -38,11 +42,9 @@
                 </div>
                 <span class="checkpoint-label">NH-48 checkpoint</span>
             </header>
-            <p class="preview-notice">
-                <strong>Demo workspace / Officer DEMO-07.</strong>
-                Synthetic data only. Delivery labels and retries are fixed examples.
-                No SMS, app message, or live notification is sent.
-            </p>
+            <p class="preview-notice" id="workspace-notice">Checking your sign-in...</p>
+            <p id="page-message" class="app-feedback" role="status" aria-live="polite"></p>
+            <noscript>Enable JavaScript to load records.</noscript>
 
             <div class="identification-cards">
                 <section class="identification-card" aria-labelledby="delivery-heading">
@@ -50,69 +52,22 @@
                     <p class="card-description">Separate expiry alerts from notices about an officer-approved fine.</p>
                     <div class="table-wrap">
                         <table>
-                            <caption>DEMO-001 / SAMPLE-A / 29 Nov 2026, IST</caption>
-                            <thead><tr><th scope="col">Recipient</th><th scope="col">Event</th><th scope="col">Delivery</th></tr></thead>
-                            <tbody>
-                                <tr><td>Demo owner A</td><td>Expiry alert<br>09:43</td><td><span class="status status-success">Delivered</span></td></tr>
-                                <tr><td>Officer DEMO-07</td><td>Expiry alert<br>09:43</td><td><span class="status status-success">Delivered</span></td></tr>
-                                <tr><td>Demo owner A</td><td>Fine notice<br>09:47</td><td><span class="status status-success">Delivered</span></td></tr>
-                                <tr><td>Officer DEMO-07</td><td>Fine notice<br>09:47</td><td><span class="status status-warning">Retry queued</span></td></tr>
-                            </tbody>
+                            <caption>Stored synthetic delivery history. Nothing is sent.</caption>
+                            <thead><tr><th scope="col">Recipient</th><th scope="col">Event</th><th scope="col">Reference</th><th scope="col">Attempt</th><th scope="col">Status</th></tr></thead>
+                            <tbody id="notification-table-body"></tbody>
                         </table>
                     </div>
-                    <p class="field-help">Fine notices refer to the later, officer-approved sample record DEMO-E102.</p>
+                    <p class="field-help">Expiry alerts request review. They are not fine notices or demands for payment.</p>
                     <a class="text-link" href="#retry-details">View queued retry details</a>
                 </section>
 
-                <section class="identification-card" aria-labelledby="preview-heading">
-                    <div class="section-heading">
-                        <h2 id="preview-heading">Owner notice preview</h2>
-                        <span class="status status-success">Approved fine</span>
-                    </div>
-                    <p class="card-description">Synthetic message / SMS or app channel.</p>
-                    <div class="message-preview">
-                        <span class="sample-label">SMARTTAG / DEMO NOTICE</span>
-                        <p><strong>Vehicle: SAMPLE-A</strong></p>
-                        <p>An officer-approved fine is recorded under reference <strong>DEMO-E102</strong>, case DEMO-001.</p>
-                        <p>Amount and deadline: as issued.</p>
-                        <p>View the official notice for payment or appeal instructions. No automatic money deduction is made through FASTag.</p>
-                    </div>
-                    <dl class="vehicle-details">
-                        <div><dt>Recipient</dt><dd>Demo owner A</dd></div>
-                        <div><dt>Channel</dt><dd>SMS / app (sample)</dd></div>
-                        <div><dt>Delivery status</dt><dd>Delivered in demo log</dd></div>
-                    </dl>
-                    <a class="text-link card-action" href="fine-management.html#fine-record">View related sample fine record</a>
-                </section>
-            </div>
-
-            <div class="section-stack">
                 <section class="identification-card" id="retry-details" aria-labelledby="retry-heading">
-                    <div class="section-heading">
-                        <h2 id="retry-heading">Officer delivery retry</h2>
-                        <span class="status status-warning">Retry queued</span>
-                    </div>
-                    <dl class="vehicle-details">
-                        <div><dt>Recipient</dt><dd>Officer DEMO-07</dd></div>
-                        <div><dt>Event / reference</dt><dd>Fine notice / DEMO-E102</dd></div>
-                        <div><dt>Last attempt</dt><dd>29 Nov 2026 / 09:47 IST</dd></div>
-                        <div><dt>Sample failure</dt><dd>Temporary delivery service timeout</dd></div>
-                        <div><dt>Next step</dt><dd>Retry delivery of the same notice</dd></div>
-                    </dl>
-                    <p class="field-help">Display only: no background retry runs in this HTML prototype. Retrying a notice must not issue another fine.</p>
-                </section>
-
-                <section class="identification-card" aria-labelledby="alert-heading">
-                    <h2 id="alert-heading">Expiry alert previews</h2>
-                    <p class="body-copy">Expiry alerts request review; they are not fine notices or demands for payment.</p>
-                    <details class="disclosure">
-                        <summary>Vehicle owner / expiry alert</summary>
-                        <p>Sample vehicle SAMPLE-A was flagged for expired insurance at NH-48 on 29 Nov 2026, 09:41 IST. Case DEMO-001 is awaiting officer review. No fine has been issued at this stage.</p>
-                    </details>
-                    <details class="disclosure">
-                        <summary>Authorized officer / expiry alert</summary>
-                        <p>DEMO-001 requires review. Matched registration: SAMPLE-A. Mock coverage ended 28 Nov 2026. Verify passage evidence, owner identity, and the authorized insurance record before making an enforcement decision.</p>
-                    </details>
+                    <h2 id="retry-heading">Delivery failures / retry records</h2>
+                    <ul class="check-list" id="notification-retries"></ul>
+                    <p class="field-help">
+                        Display only: no background delivery worker runs. An approved real integration must
+                        retry the same notice, not issue another fine.
+                    </p>
                 </section>
             </div>
 
@@ -120,7 +75,7 @@
                 <a class="text-link" href="fine-management.html">Back to fine management</a>
                 <a class="text-link" href="dashboard-audit.html">Next: Dashboard &amp; audit</a>
             </div>
-            <footer class="identification-footer">SmartTag &middot; Notifications &middot; HTML and CSS only</footer>
+            <footer class="identification-footer">SmartTag &middot; Notifications &middot; Synthetic MongoDB demo</footer>
         </main>
     </div>
 </body>

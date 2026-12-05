@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SmartTag - Login</title>
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/app.css">
+    <script src="app-config.js" defer></script>
+    <script src="js/bootstrap.js" defer></script>
+    <script src="js/common.js" defer></script>
+    <script src="js/login.js" defer></script>
 </head>
 <body>
     <main class="login-page">
@@ -28,7 +33,6 @@
             <p class="welcome-footer">SmartTag &middot; Vehicle Identification</p>
         </section>
 
-        <!-- Right side: static login design -->
         <section class="login-section" aria-labelledby="login-heading">
             <div class="login-card">
                 <h2 id="login-heading">FASTag officer login</h2>
@@ -36,32 +40,39 @@
                     Welcome back. Enter your details below.
                 </p>
 
-                <div class="login-fields">
+                <form class="login-fields" id="login-form" method="post">
                     <label for="officer-id">Officer ID</label>
                     <input
                         type="text"
                         id="officer-id"
+                        name="officerId"
                         placeholder="Example: DEMO-07"
-                        autocomplete="off"
+                        autocomplete="username"
+                        maxlength="32"
+                        required
                     >
 
                     <label for="password">Password</label>
                     <input
                         type="password"
                         id="password"
-                        placeholder="Enter a demo password"
-                        autocomplete="off"
+                        name="password"
+                        placeholder="Enter your officer password"
+                        autocomplete="current-password"
+                        maxlength="128"
+                        required
                         aria-describedby="demo-note"
                     >
 
-                    <a class="login-button" href="vehicle-identification.html" aria-describedby="demo-note">
-                        Enter demo workspace
-                    </a>
-                </div>
+                    <button class="login-button" id="login-button" type="submit" aria-describedby="demo-note">Sign in</button>
+                    <p id="page-message" class="app-feedback" role="status" aria-live="polite"></p>
+                </form>
                 <p class="demo-note" id="demo-note">
-                    Static HTML and CSS demonstration. No authentication is performed.
-                    Use sample details only; nothing is submitted or saved.
+                    Sign in using your assigned officer credentials. Officer passwords are
+                    verified against hashes in MongoDB. Workspace records are synthetic;
+                    no real fines, payments, insurance checks or messages are performed.
                 </p>
+                <noscript>Enable JavaScript to sign in to SmartTag.</noscript>
             </div>
         </section>
     </main>

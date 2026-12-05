@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="css/app.css">
     <script src="app-config.js" defer></script>
     <script src="js/bootstrap.js" defer></script>
+    <script src="js/common.js" defer></script>
     <script src="js/login.js" defer></script>
 </head>
 <body>
@@ -39,7 +40,7 @@
                     Welcome back. Enter your details below.
                 </p>
 
-                <form class="login-fields" id="login-form">
+                <form class="login-fields" id="login-form" method="post">
                     <label for="officer-id">Officer ID</label>
                     <input
                         type="text"
@@ -63,8 +64,8 @@
                         aria-describedby="demo-note"
                     >
 
-                    <button class="login-button" type="submit" aria-describedby="demo-note">Sign in</button>
-                    <p id="login-message" class="app-feedback" role="status" aria-live="polite"></p>
+                    <button class="login-button" id="login-button" type="submit" aria-describedby="demo-note">Sign in</button>
+                    <p id="page-message" class="app-feedback" role="status" aria-live="polite"></p>
                 </form>
                 <p class="demo-note" id="demo-note">
                     Sign in using your assigned officer credentials. Officer passwords are
