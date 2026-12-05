@@ -4,7 +4,12 @@
   "installCommand": "node --version",
   "buildCommand": "node server/build-frontend.js",
   "outputDirectory": "dist",
-  "rewrites": [],
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://smartag-x3mf.onrender.com/api/:path*"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
